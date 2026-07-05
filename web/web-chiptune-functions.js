@@ -184,6 +184,14 @@ async function playChiptune(input/* can be a fileInput file or a url*/, settings
 	await stopCurrentlyPlayingMusic();
 	await internal_playChiptune(input, settings, 'simplePlay');
 }
+async function pauseChiptune() { // simplePlay
+	if (currentlyPlayingWebAudioMusic!=null) {
+		if (currentlyPlayingWebAudioMusic.state === "running")
+			await currentlyPlayingWebAudioMusic.suspend();
+		else if (currentlyPlayingWebAudioMusic.state === "suspended")
+			await currentlyPlayingWebAudioMusic.resume();
+	}
+}
 async function downloadChiptune(input, settings) {
 	await internal_playChiptune(input, settings, 'wav');
 }
